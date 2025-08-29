@@ -9,45 +9,57 @@ void main() {
   runApp(const BingoApp());
 }
 
+const goodColor = Color.fromARGB(255, 126, 205, 81);
+const badColor = Color.fromARGB(255, 149, 59, 10);
+const appBarColor = goodColor;
+const appBarTextColor = Colors.white;
+const backGroundColor = Colors.transparent;
+const popupBackGroundColor = Color.fromARGB(255, 239, 138, 79);
+const popupTextColor = Color.fromARGB(255, 255, 184, 144);
+var mainTextColor = Colors.grey[100];
+const boxTextColor = Colors.white;
+
+const titleText = '⛰️🌲 Carter Caves Bingo 🛶💍';
+
 class BingoApp extends StatelessWidget {
   const BingoApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Christmas Bingo', // Updated title with emojis
+      title: 'Christmas Bingo',
       theme: ThemeData(
-        primarySwatch: Colors.green,
-        scaffoldBackgroundColor: Colors.red.shade100,
+        scaffoldBackgroundColor: backGroundColor,
         textTheme: ThemeData.light().textTheme.copyWith(
-            // Dialog headline
-            headlineSmall: TextStyle(
-                // Custom text style for app bar title
-                fontSize: 24.0,
-                fontWeight: FontWeight.bold,
-                color: Colors.grey[900]),
-            bodyMedium: TextStyle(
-              fontSize: 18,
-              color: Colors.grey[900],
+              // Dialog headline
+              headlineSmall: TextStyle(
+                  // Custom text style for app bar title
+                  fontSize: 24.0,
+                  fontWeight: FontWeight.bold,
+                  color: mainTextColor),
+              bodyMedium: TextStyle(
+                fontSize: 18,
+                color: mainTextColor,
+              ),
             ),
-            headlineMedium: const TextStyle(color: Colors.red)),
         textButtonTheme: TextButtonThemeData(
           style: TextButton.styleFrom(
             textStyle: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
             ),
-            foregroundColor: Colors.red[600], // Text color in normal state
+            foregroundColor: badColor, // Text color in normal state
           ),
         ),
         appBarTheme: ThemeData.light().appBarTheme.copyWith(
-              backgroundColor: Colors.green,
+              backgroundColor: appBarColor,
               toolbarHeight: 70,
               centerTitle: true,
               titleTextStyle: const TextStyle(
-                color: Colors.white,
-                fontSize: 24,
+                color: appBarTextColor,
+                fontSize: 22,
                 fontWeight: FontWeight.bold,
+                overflow: TextOverflow.visible, // Allow text to expand
               ),
             ),
       ),
@@ -65,59 +77,59 @@ class BingoScreen extends StatefulWidget {
 
 class BingoScreenState extends State<BingoScreen> {
   static const List<String> shortDescriptions = [
-    'Sexist\ngifts',
-    'Return\ngift',
-    'Twin\nmix up',
-    'Gregg\nbody\ncomments',
-    'Sheffield\nwomen\nargument',
-    'Grandma\nGlenn\nstress',
-    'Caleb\npooping',
-    'Aimee\nkeeps\nLeni up',
-    'Tiny\napple\npie',
-    '500\nWPM',
-    'Sketchy',
-    'Turnpikes',
-    'Free\nSpace!',
-    'Grandma\'s\nspite',
-    'Duplicate\nboard\ngame',
-    'Christmas\nlights',
-    'Christmas\nEve\nservice',
-    'Trash\nattack',
-    'Crying',
-    'Complaints\nabout\nGregg',
-    'Secret\nroom',
-    'Karen\nhides from\nphoto',
-    'Jackbox\ngames',
-    'Mima\ndementia',
-    'Critical\nmass'
+    'Caleb\nproposes\non hike 🤵',
+    'Ella\nscreams 😱',
+    'Ella\ncries\n🥹',
+    'Parent\ncries\n😢',
+    'Ella not\ndressed\nup 👕',
+    'Losing\nring\nscare 🫢',
+    'Caleb\nrubs\nnipples 🧞',
+    'So\nzesty\n💅',
+    'Parents\nargue\nboard game ♠️',
+    'Aimee\nheadache\n🤯',
+    'Ella\nbathroom\ntoo long 🚺',
+    'Kayak\ncalled\ncanoe 🛶',
+    'Free\nSpace!\nElla yes 💍',
+    'Hotel\ntoilet\nclogged 🪠',
+    'Benjamin\noff iPad 📵',
+    'Leni\nallergic\nreaction 🥔',
+    'Leni\npoops\n2+ times 💩',
+    'Capsize\nown\nboat 💦',
+    'Capsize\nother\'s\nboat 😈',
+    'Tick\nfound\n🪳',
+    'Ella\nwifi\npeeved 🛜',
+    'Political\ndiscussion\n🦏',
+    'Boys vs\ngirls\ncomp ⚔️',
+    'It\nrains\n🌧️',
+    'Girls\nlate\nnight 🌑',
   ];
 
   static const List<String> longDescriptions = [
-    'Grandma gives boys and girls different gifts.',
-    'Grandma tells Leni she can return her gift.',
-    'Dad mixes up the twins.',
-    'Gregg makes innappropriate comments about people\'s bodies.',
-    'The Sheffield women get in an argument.',
-    'Grandma stresses about Glenn.',
-    'We have to wait for Caleb to poop at an inconvenient time.',
-    'Aimee yapping keeps Leni up.',
-    'Grandma makes a tiny apple pie for everyone.',
-    'Benjamin, Katerina, and Colleen talk at 500 words per minute.',
-    'Aimee and Wyatt are "Sketchy".',
-    'Karen rants about turnpikes..',
-    'Free space!',
-    'Grandma spites a woman in a game.',
-    'Somebody receives a duplicate of a board game.',
-    'We see the Christmas lights at Mom\' request.',
-    'We attend the Christmas eve service.',
-    'Dad throws trash and hits someone.',
-    'Crying due to miscommunication.',
-    'Karen complains about Gregg spending too much money, being lazy, sleeping all the time, or his hobbies.',
-    'We find a secret room in the AirBnB.',
-    'Karen hides from a photo being taken.',
-    'We play Jackbox games.',
-    'Mima tells the same story 3 or more times.',
-    'We achieve critical mass.'
+    'Caleb proposes to Ella during the hike.',
+    'Ella screams loudly. (Probably when proposed to)',
+    'Ella cries. (Probably because of the proposal)',
+    'One of the parents cries.',
+    'Ella mentions she was not dressed up enough.',
+    'There is a scare about losing the ring.',
+    'Caleb rubs his nipples as a joke.',
+    'Someone (probably Ella to Caleb) says, "Why are you so zesty??? 💅".',
+    'Parents get into an argument about or during a board game.',
+    'Aimee has a bad headache.',
+    'Ella takes way too long in the bathroom. (Probably with skin care products)',
+    'Someone mistakenly calls a kayak a canoe.',
+    'Free space! Ella says yes.',
+    'The hotel toilet gets clogged by someone.',
+    'Benjamin is told to get off his iPad.',
+    'Leni has an allergic reaction.',
+    'Leni poops two or more times in a single day.',
+    'Someone capsizes their own boat.',
+    'Someone capsizes another person\'s boat.',
+    'Someone finds a tick on themselves.',
+    'Ella gets annoyed about the slow wifi.',
+    'An uncomfortable political discussion happens.',
+    'There is some kind of boys vs girls competition.',
+    'It rains on the group during the trip.',
+    'The girls stay up late yapping.',
   ];
 
   List<bool> squareStates = List<bool>.filled(25, false);
@@ -179,7 +191,7 @@ class BingoScreenState extends State<BingoScreen> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            backgroundColor: Colors.red.shade100,
+            backgroundColor: popupBackGroundColor,
             title: Text(
               shortDescriptions[randomMapping![index]!].replaceAll('\n', ' '),
             ),
@@ -200,106 +212,138 @@ class BingoScreenState extends State<BingoScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('🎄🌟 Christmas Bingo 🌟🎄'),
+    return Container(
+      decoration: const BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage("assets/wood_background.jpg"),
+          fit: BoxFit.cover,
+        ),
       ),
-      body: Column(
-        children: [
-          const SizedBox(height: 8),
-          Expanded(
-            flex: 2,
-            child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Expanded(
-                    child: GridView.builder(
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 5,
-                        crossAxisSpacing: 4.0,
-                        mainAxisSpacing: 4.0,
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text(titleText),
+        ),
+        body: Column(
+          children: [
+            const SizedBox(height: 8),
+            Expanded(
+              flex: 2,
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: GridView.builder(
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 5,
+                          crossAxisSpacing: 4.0,
+                          mainAxisSpacing: 4.0,
+                        ),
+                        itemCount: 25,
+                        itemBuilder: (context, index) {
+                          bool isActive = squareStates[index];
+                          return GestureDetector(
+                            onTap: () => _toggleSquare(index),
+                            onLongPress: () {
+                              Vibration.vibrate(duration: 20);
+                              randomMapping != null
+                                  ? _showDescriptionDialog(index)
+                                  : null;
+                            },
+                            child: BingoGridSquare(
+                                isActive: isActive,
+                                randomMapping: randomMapping,
+                                shortDescriptions: shortDescriptions,
+                                index: index),
+                          );
+                        },
                       ),
-                      itemCount: 25,
-                      itemBuilder: (context, index) {
-                        bool isActive = squareStates[index];
-                        return GestureDetector(
-                          onTap: () => _toggleSquare(index),
-                          onLongPress: () {
-                            Vibration.vibrate(duration: 20);
-                            randomMapping != null
-                                ? _showDescriptionDialog(index)
-                                : null;
-                          },
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: isActive ? Colors.green : Colors.red,
-                              borderRadius: BorderRadius.circular(4.0),
-                              boxShadow: const [
-                                BoxShadow(
-                                  color: Colors.black26,
-                                  blurRadius: 4.0,
-                                  offset: Offset(2, 2),
-                                ),
-                              ],
-                            ),
-                            alignment: Alignment.center,
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Padding(
-                                padding: const EdgeInsets.all(4.0),
-                                child: Text(
-                                  randomMapping != null
-                                      ? shortDescriptions[
-                                          randomMapping![index]!]
-                                      : '',
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                  textAlign: TextAlign.center,
-                                ),
-                              ),
-                            ),
-                          ),
-                        );
-                      },
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-          Expanded(
-            flex: 1,
-            child: Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Column(
-                children: [
-                  const Text(
-                    'Bingos:',
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    '${_calculateBingos(squareStates)}',
-                    style: const TextStyle(
-                        fontSize: 48, fontWeight: FontWeight.bold),
-                  ),
-                ],
+            Expanded(
+              flex: 1,
+              child: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
+                  children: [
+                    const Text(
+                      'Bingos:',
+                      style:
+                          TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      '${_calculateBingos(squareStates)}',
+                      style: const TextStyle(
+                          fontSize: 48, fontWeight: FontWeight.bold),
+                    ),
+                  ],
+                ),
               ),
             ),
+            const Padding(
+              padding: EdgeInsets.all(8.0),
+              child: Text(
+                'Long press a square for full description',
+                style: TextStyle(fontSize: 16),
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class BingoGridSquare extends StatelessWidget {
+  const BingoGridSquare({
+    super.key,
+    required this.isActive,
+    required this.randomMapping,
+    required this.shortDescriptions,
+    required this.index,
+  });
+
+  final bool isActive;
+  final Map<int, int>? randomMapping;
+  final List<String> shortDescriptions;
+  final int index;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: isActive ? goodColor : badColor,
+        borderRadius: BorderRadius.circular(4.0),
+        boxShadow: const [
+          BoxShadow(
+            color: Colors.black26,
+            blurRadius: 4.0,
+            offset: Offset(2, 2),
           ),
-          const Padding(
-            padding: EdgeInsets.all(8.0),
-            child: const Text(
-              'Long press a square for full description',
-              style: TextStyle(fontSize: 16),
-            ),
-          )
         ],
+      ),
+      alignment: Alignment.center,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Padding(
+          padding: const EdgeInsets.all(4.0),
+          child: Text(
+            randomMapping != null
+                ? shortDescriptions[randomMapping![index]!]
+                : '',
+            style: const TextStyle(
+              color: boxTextColor,
+              fontWeight: FontWeight.bold,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ),
       ),
     );
   }
