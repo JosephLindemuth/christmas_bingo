@@ -1,3 +1,3 @@
-# christmas_bingo
+# carter_caves_bingo
 
-Lindemuth Christmas Bingo card
+Carter Caves Bingo card

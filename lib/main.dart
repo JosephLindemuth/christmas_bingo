@@ -27,7 +27,7 @@ class BingoApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Christmas Bingo',
+      title: 'Carter Caves Bingo',
       theme: ThemeData(
         scaffoldBackgroundColor: backGroundColor,
         textTheme: ThemeData.light().textTheme.copyWith(
